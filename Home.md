@@ -96,6 +96,9 @@ This is an error wrapping class shared across all API methods:
 ## API Methods ##
 
 ### Init ###
+
+    Init(Context context, InitParams initParams, ISmartcardClientEventHandler taskEvents, Dictionary<String, String> configOptions)
+
 * This method should be called at least once before any other in order to ensure that the SDK is correctly configured and that it can communicate appropriately with the Management Server. It is responsible for maintaining the SDK's local cache of the data required to read and render cards of various schemes.
 
 * The first ever call to Init will register the SDK instance with the Management Server. If this initial registration fails for whatever reason, none of the other API calls will be available
@@ -108,7 +111,7 @@ This is an error wrapping class shared across all API methods:
 
 * Cards for any given scheme will not be readable by the SDK until all relevant scheme information has been downloaded
 
-    Init(Context context, InitParams initParams, ISmartcardClientEventHandler taskEvents, Dictionary<String, String> configOptions)
+
 
 #### Parameters ####
    
