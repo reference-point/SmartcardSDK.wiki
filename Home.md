@@ -424,6 +424,30 @@ Platform specific notes:
 * iOS
 
 ### GetStatus ###
+    GetStatus(ISmartcardClientEventHandler taskEvents)
+
+* Returns general connection and status info. Can be called if SDK is not initialised
+* Can be used to determine which SDK functions are currently available
+
+#### Parameters ####
+
+##### taskEvents #####
+This is an optional callback parameter which will pass progress information back to the caller for debugging purposes. Implementation is platform specific.
+
+#### GetStatusResult ####
+
+    boolean initialised; //Has init been called
+    enumConnectionStatus connectionStatus; //See below for possible values
+    String sdkVersion; //Version number of the SDK
+
+#### enumConnectionStatus ####
+
+    GOOD                // Comms with both the Management Server and Vircarda are good
+    OFFLINE,            // No internet connectivity connected by the SDK
+    NO_ONLINE_VIRTUAL,  // Online virtual card reads are unavailable. Physical cards unaffected.
+    NO_ONLINE_PHYSICAL, // Syncing of physical cards offline. Virtual and offline physical reads unaffected.
+    UNAVAILABLE,        // No online services available
+    UNKNOWN             // Other error has occurred
 
 Platform specific notes:
 * .Net
@@ -431,6 +455,8 @@ Platform specific notes:
 * iOS
 
 ### UpdateSchemeConfig ###
+* Allows the client app to initiate a refresh of all stale schemes in the local cache 
+* Executes asynchronously with a callback for progress and completion (platform specific)
 
 Platform specific notes:
 * .Net
