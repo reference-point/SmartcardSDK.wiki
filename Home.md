@@ -1,0 +1,236 @@
+# Introduction #
+The Smartcard SDK is a set of software libraries designed to allow an application developer to read data from JCOP compliant physical smartcards and virtual smartcards residing in Reference Point's Vircarda smartphone application.
+
+## Supported platforms ##
+* .Net.
+
+The .Net SDK is a .Net standard 2.0 compliant library, and is compatible with both .Net framework 4.6.1 and .Net Core 2.0
+<br/><br/>
+* Android
+
+Compatible with Android 4.4 (kitkat) and higher. 
+<br/><br/>
+* iOS
+
+The iOS library is compatible with iOS 9 and higher. N.B Only virtual card reading is available in the iOS version of SDK.
+
+## Licencing and terms of use ##
+**{BLURB}**
+## Support ##
+**{BLURB}**
+
+# Getting Started #
+* Acquire an API key
+Usage of the SDK requires the use of an API key supplied by Reference Point (RPL)
+
+**{PROCESS DESCRIPTION}**
+
+* Download the required binary file from the appropriate [releases](https://github.rpl.systems/tony-wilson/SmartcardSDKTest/tree/master/Releases) directory.
+The following sections detail the steps required in order to get started on each platform
+
+## .Net ##
+* Create a .Net Standard compliant project
+* Add the downloaded SDK Nuget package as a project reference
+* Access the API via the Static methods via the RPL.SmartcardSDK.Public.SmartcardClient class
+
+**{DETAILS NEEDED}**
+* Call the SDK 
+
+**{DETAILS NEEDED}**
+
+## Android ##
+**{DETAILS NEEDED}**
+## iOS ##
+**{DETAILS NEEDED}**
+
+# SDK API Overview #
+The SDK API methods are stateless static methods which can be called any time and in any order by the client. The only prerequisite to calling any of these methods is to first call the Init method supplying an API key as a parameter (Note that the Init method only needs to be called once per application startup, not before every subsequent API call). Failure to call init first will result in a SDK_NOT_INITIALISED error being returned by the other methods. 
+
+The method documentation below is non-platform specific, but is applicable across all of the platforms. Specific platform implementation details are listed along with each method
+
+
+## SDK Concepts ##
+* Card schemes
+
+Each card read or rendered by the SDK belongs to a particular card scheme (e.g. the CSCS card scheme). The SDK user will only be able to read or render cards belonging to schemes for which their API key allows access.
+
+* Management Server
+
+The SDK works in conjunction with an online webservice managed by RPL, and referred to in this document as the Management Service. Some functions of the SDK will not work without online access to the Management Service (e.g. SDK first time registration), wheras other functions can work offline (e.g. card rendering) 
+
+## Result / Error Handling ##
+
+Each API call will return a consistent result in the form of SmartcardClientResult<T>, where T is an object containing the specifics of the result.
+
+### SmartcardClientResult ###
+
+    boolean isSuccess(); //Success/failure status
+    T getResult(); // Result object - present if isSuccess = true
+    SmartcardClientError getError(); //May be present if isSuccess = false
+
+### SmartcardClientError ###
+This is an error wrapping class shared across all API methods:
+
+    public SmartcardClientErrorType ErrorType; // enum defining fixed set of possible error responses. Always set.
+    public SmartcardClientException Exception  // if set, contains error specifics. May contain inner exceptions.
+
+Types of errors which can occur during an API call:
+* System handled error e.g. mandatory input parameter is null
+* Unexpected error e.g. NFC failure when card removed from field part way through by the user
+* Environmental error e.g. device is offline when Management Server access is required
+
+### SmartcardClientErrorType ###
+
+This section lists the common error responses which may be returned from the SDK methods. In each case an Exception  
+object may also be returned containing further details. Method-specific error codes are listed against each method.
+This is an error wrapping class shared across all API methods:
+
+    SDK_NOT_INITIALISED //client needs to call Init before calling this api method
+    MISSING_OR_BAD_PARAMETERS //client request has invalid or missing parameters
+    OFFLINE //SDK determines that it doesn't have the required connectivity to the server
+    UNAUTHORISED //SDK has been denied access by the server. Please check that you are using the correct API key
+    SERVER_ERROR //server calls are failing - try again later
+    SERVER_TIMEOUT //server calls are timing out
+    INTERNAL_ERROR //general catchall failure message
+
+## API Methods ##
+
+### Init ###
+* This method should be called at least once before any other in order to ensure that the SDK is correctly configured and that it can communicate appropriately with the Management Server. It is responsible for maintaining the SDK's local cache of the data required to read and render cards of various schemes.
+
+* The first ever call to Init will register the SDK instance with the Management Server. If this initial registration fails for whatever reason, none of the other API calls will be available
+
+* Subsequent calls to Init will refresh the existing scheme info (add, edit and delete) following updates commissioned on the server for this client
+
+* Failure to update or add a scheme will NOT stop the SDK from being initialised i.e. user can continue to use the app despite being out-of-date or missing a new scheme configuration
+
+* Executes asynchronously with a callback for progress and completion (platform specific)
+
+* Cards for any given scheme will not be readable by the SDK until all relevant scheme information has been downloaded
+
+    void Init(Context context, InitParams initParams, ISmartcardClientEventHandler taskEvents, Dictionary<String, String> configOptions)
+
+#### Parameters ####
+   
+##### context #####
+
+This is a platform specific context which allows the SDK to perform operations based on the runtime environment, e.g. in order to create and access a local store. See platform specific notes below for more details.
+
+##### InitParams #####
+* **apiKey**
+The API key is issued to the application developer by RPL, and is owned and stored by the calling application. N.B. It is important that it should be held securely by the app e.g. in a secure data store, as misuse of the key by third parties may lead to it being deactivated (see below)
+* **appIdentifierName**
+Owned and stored by the calling app. RPL will supply this to the app developer along with their api key.
+
+* **appVersion**
+This is a required parameter and is expected as a semantic version number in the form x.x.x. (major.minor.patch)
+This is checked against the minimum acceptable application version number as determined by the Management Sserver, and will cause the SDK initialisation to fail if it is too low or incorrectly formatted 
+
+* **appFriendlyName**
+Allows each app instance to have a friendly label which can be used later for easy identification of card reader devices e.g. Site Hut 1. If the app provides a mechanism for the user update their name then the new name may be passed in via this parameter.
+
+##### configOptions #####
+
+Flexible structure for passing implementation specific values required by different platforms and / or apps. 
+Each platform may support different options here, but the following options are supported by all
+* **force-reset**
+Deletes ALL scheme configuration data, images and integrations, then re-registers the device. In most cases, this action will likely require a restart of the calling app.
+This feature should only be required where the app has become unstable due to bad configuration data.
+
+##### taskEvents #####
+This is an optional callback parameter which will pass progress information back to the caller for debugging purposes. Implementation is platform specific.
+
+#### InitResult ####
+
+The result of the call is returned via a result object of type SmartcardClientResult<InitTaskResult>, which is defined as follows: 
+
+    public Long timeDriftMS; // difference in milliseconds between the device and server clocks - null if unknown
+    public Long timeDriftThresholdSeconds;// acceptable drift in seconds before SDK recommends displaying a warning - null if unknown
+    public String desiredAppVersion; // latest app version supported by the Management Service. Can be used by the caller to inform the user to upgrade.
+    public String requiredAppVersion; // minimum app version supported by the Management Service. Can be used by the caller to inform the user that the need to upgrade.
+    public enum versionStatus; // Indicates status of the app version supplied. Can be in one of 3 states : OK, SHOULD_UPGRADE or MUST_UPGRADE
+    public InitException initException; // reports passive issues which occurred during initialisation which did not prevent the SDK from initialising e.g. server unavailable. 
+
+#### SmartcardClientErrorTypes ####
+The following error types are specific to this method. In each case an Exception object may also be returned containing further details.
+    INIT_APP_VERSION_IS_OUT_OF_DATE //The application version is disallowed by the server as it is too low
+
+Platform specific notes:
+* .Net
+* android
+* iOS
+
+
+### ReadCard ###
+
+#### SmartcardClientErrorTypes ####
+The following error types are specific to this method. In each case an Exception object may also be returned containing further details.
+
+    READ_CARD_ERROR //Unrecoverable error occurred whilst reading or writing data to the card
+    READ_CARD_UNKNOWN_CARD //Card is not recognised by the SDK and cannot be read
+    READ_CARD_UNKNOWN_SCHEME //Card is readable, but the card scheme is not available to this SDK instance
+    READ_CARD_NOT_SUPPORTED //Scheme config does not contain an appropriate script for the hardware type
+    READ_CARD_SCHEME_CONFIGURATION_ERROR  //Scheme config  missing some data needed to read the card
+
+### ReadCardByQRCode ###
+
+
+#### SmartcardClientErrorTypes ####
+The following error types are specific to this method. In each case an Exception  
+object may also be returned containing further details.
+
+    QRCODE_UNKNOWN //QR code format is not recognised and cannot be read by the SDK
+    QRCODE_UNKNOWN_SCHEME //QR code format is recognised, but the card scheme is not available to this SDK instance
+    QR_CODE_SCHEME_CONFIGURATION_ERROR //QR format and scheme both recognised, but scheme config content is bad or malformed
+
+Note that the SmartcardClientError is used slightly differently for the CardReadByQRCode when reporting http server problems. Server communication problems when getting card data for a QR code are reported within the task result object itself i.e. ReadCardByQRCodeTaskResult.qrCodeReadResult. This is because QR codes need to readable when the device is offline. The SDK is able to reasonably validate a QR code without the server, so client apps could consider the QR code read a success even if they can't reach the server right now. The device should cache the QR code and try when comms return.
+
+Possible error codes returned within the qrCodeReadResult are as follows
+
+Platform specific notes:
+* .Net
+* android
+* iOS
+
+### RenderCard ###
+* .Net
+* android
+* iOS
+
+#### SmartcardClientErrorTypes ####
+The following error types are specific to this method. In each case an Exception  
+object may also be returned containing further details.
+
+    SCHEME_CONFIG_ERROR //SDK does not have suffient data locally to render the card. Try calling UpdateSchemeConfig
+
+### GetSchemeList ###
+
+Platform specific notes:
+* .Net
+* android
+* iOS
+
+### GetStatus ###
+
+Platform specific notes:
+* .Net
+* android
+* iOS
+
+### UpdateSchemeConfig ###
+
+Platform specific notes:
+* .Net
+* android
+* iOS
+
+
+
+
+
+
+
+
+
+
+* 
