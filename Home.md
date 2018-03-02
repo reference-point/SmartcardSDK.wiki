@@ -211,30 +211,30 @@ The result of the call is returned via a result object of type SmartcardClientRe
 #### CardData ####
 Card data will be returned as a generic language-specific object (i.e. a POCO in C#, POJO in Java etc) in the following form
 
-   class CardData
-   {
-       CardDataScheme Scheme;
-       List<CardDataIntegration> Integrations;
-   }
+`   class CardData`
+   `{`
+       `CardDataScheme Scheme;`
+       `List<CardDataIntegration> Integrations;`
+   `}`
 
-   class CardDataScheme
-   {
-       string Identifier; //Scheme Id, e.g. 'cscs'
-       List<CardDataBlock> DataBlocks;
-   }
+   `class CardDataScheme`
+   `{`
+       `string Identifier; //Scheme Id, e.g. 'cscs'`
+       `List<CardDataBlock> DataBlocks;`
+   `}`
 
-   class CardDataBlock
-   {
-       int Index;    //Specifies position of data block on a physical card 
-       string Type;  //Specifies the MIME type of data expected in the data block, e.g. application/json or image/jpeg. Type for the pseudo-XML on a CSCS card is text/sml
-       string Data;  //Base64 encoded data
-   }
+   `class CardDataBlock`
+   `{`
+       `int Index;    //Specifies position of data block on a physical card `
+       `string Type;  //Specifies the MIME type of data expected in the data block, e.g. application/json or image/jpeg. Type for the pseudo-XML on a CSCS card is text/sml`
+       `string Data;  //Base64 encoded data`
+   `}`
 
-   class CardDataIntegration //Holds additional data for related schemes, e.g. SkillSight
-   {
-       public string Identifier; 
-       public List<CardDataBlock> DataBlocks;
-   }
+   `class CardDataIntegration //Holds additional data for related schemes, e.g. SkillSight`
+   `{`
+       `public string Identifier; `
+       `public List<CardDataBlock> DataBlocks;`
+   `}`
 
 	
 #### SmartcardClientErrorTypes ####
