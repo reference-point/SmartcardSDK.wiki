@@ -162,7 +162,81 @@ Platform specific notes:
 
 
 ### ReadCard ###
+* This method allows the user to read data from a JCOP compliant physical smartcard via NFC
 
+* Connectivity with the card is established by the calling application, and the relevant connection object is passed into this method as a parameter
+
+* This method is unavailable on iOS
+
+* Executes asynchronously with a callback for progress and completion (platform specific)
+
+* Cards for any given scheme will not be readable by the SDK until all relevant scheme information has been downloaded
+
+    void ReadCard(IReadCardTaskEvents taskEvents, ReadCardTaskParams readCardTaskParams, EnumSyncOption syncOptions)
+
+#### Parameters ####
+   
+##### syncOptions #####
+This option allows the caller to specify if the data on the card will be synchronised with the online Management Service before the data is returned. Doing so will ensure that the card data is correct and up to date.
+
+This has three possible states:
+
+    SYNC - (Default option) if possible then the card data will be synced with the server before the read is performed 
+    NO_SYNC - No card data sync is attempted, so card data will be read directly from the card and returned 
+    SYNC_ONLY - Only the card sync will be attempted, with no card data being returned
+
+
+##### readCardTaskParams #####
+This parameter is used to supply the platform specific connection object through which the SDK will communicate with the card.   
+
+* **reader** 
+.NET only  -  an instance of PCSC.SCardReader which has established connectivity with the card
+
+* **intent** 
+Android only - an instance of an NFC Intent triggered by a card read
+
+##### taskEvents #####
+This is an optional callback parameter which will pass progress information back to the caller for debugging purposes. Implementation is platform specific.
+
+
+#### ReadCardResult ####
+
+The result of the call is returned via a result object of type SmartcardClientResult<ReadCardResult>, which is defined as follows: 
+
+    public CardData cardData; //Will be null if syncOptions = SYNC_ONLY
+    public bool cardSynced;  // Flag to indicate if the card data has been synchronised with the server. Will be false if syncOptions = NO_SYNC or if the sync fails for some reason.
+    public SmartcardClientException cardSyncException  // Details on why the sync failed (if sync was requested)
+    public SchemeIntegrationReadException SchemeIntegrationReadException  // details any integration read failures e.g. failed to get skillsight data
+
+#### CardData ####
+Card data will be returned as a generic language-specific object (i.e. a POCO in C#, POJO in Java etc) in the following form
+
+   class CardData
+   {
+       CardDataScheme Scheme;
+       List<CardDataIntegration> Integrations;
+   }
+
+   class CardDataScheme
+   {
+       string Identifier; //Scheme Id, e.g. 'cscs'
+       List<CardDataBlock> DataBlocks;
+   }
+
+   class CardDataBlock
+   {
+       int Index;    //Specifies position of data block on a physical card 
+       string Type;  //Specifies the MIME type of data expected in the data block, e.g. application/json or image/jpeg. Type for the pseudo-XML on a CSCS card is text/sml
+       string Data;  //Base64 encoded data
+   }
+
+   class CardDataIntegration //Holds additional data for related schemes, e.g. SkillSight
+   {
+       public string Identifier; 
+       public List<CardDataBlock> DataBlocks;
+   }
+
+	
 #### SmartcardClientErrorTypes ####
 The following error types are specific to this method. In each case an Exception object may also be returned containing further details.
 
@@ -171,10 +245,17 @@ The following error types are specific to this method. In each case an Exception
     READ_CARD_UNKNOWN_SCHEME //Card is readable, but the card scheme is not available to this SDK instance
     READ_CARD_NOT_SUPPORTED //Scheme config does not contain an appropriate script for the hardware type
     READ_CARD_SCHEME_CONFIGURATION_ERROR  //Scheme config  missing some data needed to read the card
+	
+
+Platform specific notes:
+* .Net
+* android
+* iOS
 
 ### ReadCardByQRCode ###
 
 Possible error codes returned within the qrCodeReadResult are as follows
+
     SUCCESS,         // job done
     QRCODE_EXPIRED,  // locally rejected
     OFFLINE,         // retry later
