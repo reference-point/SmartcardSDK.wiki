@@ -359,26 +359,64 @@ The result of the call is returned via a result object of type SmartcardClientRe
 	
 	
 #### SmartcardClientErrorTypes ####
-No additional error types are defined for this method
+The following error types are specific to this method. In each case an Exception 
+object may also be returned containing further details.
+
+    SCHEME_CONFIG_ERROR //SDK does not have sufficient data locally to render the card. Try calling UpdateSchemeConfig.
 	
 Platform specific notes:
 * .Net
+
 Card render data is returned as a byte[] in .png format
 
 * android
 
 * iOS
 
-
-
-
-#### SmartcardClientErrorTypes ####
-The following error types are specific to this method. In each case an Exception  
-object may also be returned containing further details.
-
-    SCHEME_CONFIG_ERROR //SDK does not have suffient data locally to render the card. Try calling UpdateSchemeConfig
-
 ### GetSchemeList ###
+    SDKSchemeList GetSchemeList ()
+
+* Returns summary information about the schemes, integrations and render information currently cached by the SDK.
+* Expected use case is for diagnostic purposes
+
+#### SDKSchemeList ####
+
+    Date lastSyncAttemptDateLocal;           // device local time of last attempted sync 
+    enumSyncErrorCode lastSyncErrorCode      // contains details if last sync attempt fails - see error codes below
+    long imageLibraryCount; //Number of locally cached images
+    public List<SchemeInfo> schemeInfoList; //cached scheme detals
+    public List<IntegrationInfo> integrationInfoList; //cached integration details
+
+#### enumSyncErrorCode  ####
+    UNAUTHORISED //SDK was not allowed to access the scheme 
+    CLIENT_ERROR //SDK call failure 
+    SERVER_ERROR //Management Server failure
+    SERVER_UNAVAILABLE //Management Server not contactable
+    OFFLINE //SDK could not connect
+    INTERNAL_ERROR //Other error occurred
+
+#### SchemeInfo ####
+
+    String schemeId
+    String schemeName
+    String description
+    String logoThumbnail            
+    String logo
+    String SupportNumber            
+    int renderItemCount
+    Date lastServerUpdatedDateUTC            // Date when config was last updated on the server (config or render items)
+    enumSyncErrorCode lastSyncErrorCode      // if the last sync attempt failed for this scheme, this will be set. 
+
+#### IntegrationInfo ####
+    
+    String integrationId
+    String integrationName
+    String description
+    String logoThumbnail            
+    String logo
+    String SupportNumber            
+    Date lastServerUpdatedDateUTC    // Date when config was last updated on the server.
+    enumSyncErrorCode lastSyncErrorCode // if the last sync attempt failed for this integration, this will be set. 
 
 Platform specific notes:
 * .Net
