@@ -274,10 +274,7 @@ Platform specific notes:
    
 ##### readParams #####
 * **qrCodeString** The QR code text as read via the applications camera or other QR scanning device
-* **cardReadInfo** Additional data pertaining to the read which can be used in Vircarda. See below for details
-* **forceOfflineMode** If set to true then the SDK will behave as if it is offline i.e. it won't call the Management Server to verify the QR code
-
-##### CardReadInfo #####
+* **cardReadInfo** Additional data pertaining to the read which can be used in Vircarda. 
 
     public Date cardReadSwipeDateTime; //App date and time when the read occurred
     public String readerName; //Friendly name for the reading application - will be diaplayed in Vircarda
@@ -285,6 +282,7 @@ Platform specific notes:
     public double longitude;    //(longitude)Longitude of the read location
     public double latitude;     //(latitude) Latitude of the read location
     public String dataTag;      // For future use
+* **forceOfflineMode** If set to true then the SDK will behave as if it is offline i.e. it won't call the Vircarda Server to verify the QR code
 
 ##### taskEvents #####
 This is an optional callback parameter which will pass progress information back to the caller for debugging purposes. Implementation is platform specific.
