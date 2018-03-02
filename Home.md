@@ -330,10 +330,47 @@ Platform specific notes:
 * iOS
 
 
-### RenderCard ###
+### RenderCard  ###
+
+    RenderCard(RenderCardParams renderParams, TaskEvents taskEvents)
+
+* This method allows the user to render front and back card images
+
+
+#### Parameters ####
+   
+##### renderParams #####
+Data to be displayed on the card render is passed in via this parameter. It is anticipated that this will usually originate from a previous call to an SDK card read method.
+
+* **schemeId** The identifier for the card scheme being rendered
+* **renderCardDataMap** Dictionary / hashmap containing name/value pairs for all the card data. Scheme specific.
+* **roundingParams** Specify the radius of the rounded card corners on the render. May be set to 0 for square corners. 
+
+
+##### taskEvents #####
+This is an optional callback parameter which will pass progress information back to the caller for debugging purposes. Implementation is platform specific.
+
+#### RenderCardResult ####
+
+The result of the call is returned via a result object of type SmartcardClientResult<RenderCardResult>, which is defined as follows: 
+
+    public CardFront //Image data (platfrom specific) 
+    public CardBack  //Image data (platfrom specific)
+	
+	
+#### SmartcardClientErrorTypes ####
+No additional error types are defined for this method
+	
+Platform specific notes:
 * .Net
+Card render data is returned as a byte[] in .png format
+
 * android
+
 * iOS
+
+
+
 
 #### SmartcardClientErrorTypes ####
 The following error types are specific to this method. In each case an Exception  
