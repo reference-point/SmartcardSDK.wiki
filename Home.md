@@ -108,7 +108,7 @@ This is an error wrapping class shared across all API methods:
 
 * Cards for any given scheme will not be readable by the SDK until all relevant scheme information has been downloaded
 
-    void Init(Context context, InitParams initParams, ISmartcardClientEventHandler taskEvents, Dictionary<String, String> configOptions)
+    Init(Context context, InitParams initParams, ISmartcardClientEventHandler taskEvents, Dictionary<String, String> configOptions)
 
 #### Parameters ####
    
@@ -172,7 +172,7 @@ Platform specific notes:
 
 * Cards for any given scheme will not be readable by the SDK until all relevant scheme information has been downloaded
 
-    void ReadCard(IReadCardTaskEvents taskEvents, ReadCardTaskParams readCardTaskParams, EnumSyncOption syncOptions)
+    ReadCard(IReadCardTaskEvents taskEvents, ReadCardTaskParams readCardTaskParams, EnumSyncOption syncOptions)
 
 #### Parameters ####
    
