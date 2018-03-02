@@ -165,6 +165,9 @@ Platform specific notes:
 
 
 ### ReadCard ###
+
+    ReadCard(IReadCardTaskEvents taskEvents, ReadCardTaskParams readCardTaskParams, EnumSyncOption syncOptions)
+
 * This method allows the user to read data from a JCOP compliant physical smartcard via NFC
 
 * Connectivity with the card is established by the calling application, and the relevant connection object is passed into this method as a parameter
@@ -175,7 +178,7 @@ Platform specific notes:
 
 * Cards for any given scheme will not be readable by the SDK until all relevant scheme information has been downloaded
 
-    ReadCard(IReadCardTaskEvents taskEvents, ReadCardTaskParams readCardTaskParams, EnumSyncOption syncOptions)
+
 
 #### Parameters ####
    
