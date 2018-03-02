@@ -174,6 +174,14 @@ The following error types are specific to this method. In each case an Exception
 
 ### ReadCardByQRCode ###
 
+Possible error codes returned within the qrCodeReadResult are as follows
+    SUCCESS,         // job done
+    QRCODE_EXPIRED,  // locally rejected
+    OFFLINE,         // retry later
+    TIMEOUT,         // controlled retry (with delay, failing after X attempts or X days)
+    SERVER_REJECTED, // server actively rejected the read - we're done
+    RETRY_LATER,     // server has actively responded and is unable to fulfil the request. No escalation required.
+    SERVICE_ERROR,   // bad request - requires escalation - e.g. call returned an unsuccessful http error code
 
 #### SmartcardClientErrorTypes ####
 The following error types are specific to this method. In each case an Exception  
@@ -183,9 +191,6 @@ object may also be returned containing further details.
     QRCODE_UNKNOWN_SCHEME //QR code format is recognised, but the card scheme is not available to this SDK instance
     QR_CODE_SCHEME_CONFIGURATION_ERROR //QR format and scheme both recognised, but scheme config content is bad or malformed
 
-Note that the SmartcardClientError is used slightly differently for the CardReadByQRCode when reporting http server problems. Server communication problems when getting card data for a QR code are reported within the task result object itself i.e. ReadCardByQRCodeTaskResult.qrCodeReadResult. This is because QR codes need to readable when the device is offline. The SDK is able to reasonably validate a QR code without the server, so client apps could consider the QR code read a success even if they can't reach the server right now. The device should cache the QR code and try when comms return.
-
-Possible error codes returned within the qrCodeReadResult are as follows
 
 Platform specific notes:
 * .Net
