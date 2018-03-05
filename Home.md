@@ -443,8 +443,16 @@ Platform specific notes:
 * iOS
 
 ### UpdateSchemeConfig ###
+    UpdateSchemeConfig(ISmartcardClientEventHandler taskEvents)
+
 * Allows the client app to initiate a refresh of all stale schemes in the local cache 
 * Executes asynchronously with a callback for progress and completion (platform specific)
+* No information is returned in response - a follow up call to `GetSchemeList ` can be made to check on the status of any updates made
+
+#### Parameters ####
+
+##### taskEvents #####
+This is an optional callback parameter which will pass progress information back to the caller for debugging purposes. Implementation is platform specific.
 
 Platform specific notes:
 * .Net
