@@ -5,11 +5,15 @@ The method documentation below is non-platform specific, but is applicable acros
 
 
 ## SDK Concepts ##
-* Card schemes
+
+### Card schemes ###
 
 Each card read or rendered by the SDK belongs to a particular card scheme (e.g. the CSCS card scheme). The SDK user will only be able to read or render cards belonging to schemes for which their API key allows access.
 
-* Management Server
+### Integrations ###
+As well as the core card data, each card read or rendered by the SDK may also include third party data, or integration data, which may be accessed via the SDK. An example of this would be Skillsight data related to a card from the CSCS scheme. The SDK user will only be able to read integration data for which their API key allows access.
+
+### Management Server ###
 
 The SDK works in conjunction with an online webservice managed by RPL, and referred to in this document as the Management Service. Some functions of the SDK will not work without online access to the Management Service (e.g. SDK first time registration), wheras other functions can work offline (e.g. card rendering) 
 
