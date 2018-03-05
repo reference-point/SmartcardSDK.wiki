@@ -14,29 +14,17 @@ Compatible with Android 4.4 (kitkat) and higher.
 
 The iOS library is compatible with iOS 9 and higher. N.B Only virtual card reading is available in the iOS version of SDK.
 
-## Licencing and terms of use ##
-**{BLURB}**
-## Support ##
-**{BLURB}**
-
 # Getting Started #
 * Acquire an API key
 Usage of the SDK requires the use of an API key supplied by Reference Point (RPL)
 
-**{PROCESS DESCRIPTION}**
-
-* Download the required binary file from the appropriate [releases](https://github.rpl.systems/tony-wilson/SmartcardSDKTest/tree/master/Releases) directory.
+* Download the required binary file from the appropriate [releases](https://github.com/reference-point/SmartcardSDK) directory.
 The following sections detail the steps required in order to get started on each platform
 
 ## .Net ##
 * Create a .Net Standard compliant project
 * Add the downloaded SDK Nuget package as a project reference
 * Access the API via the Static methods via the RPL.SmartcardSDK.Public.SmartcardClient class
-
-**{DETAILS NEEDED}**
-* Call the SDK 
-
-**{DETAILS NEEDED}**
 
 ## Android ##
 **{DETAILS NEEDED}**
@@ -462,14 +450,3 @@ Platform specific notes:
 * .Net
 * android
 * iOS
-
-
-
-
-
-
-
-
-
-
-* 
