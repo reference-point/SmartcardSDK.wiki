@@ -35,5 +35,5 @@ The following sections detail the steps required in order to get started on each
 2. select your project target, add SmartcardSDK.framework as an embedded binary
 3. add dependency library [SwiftyJSON](https://github.com/SwiftyJSON/SwiftyJSON) by adding SwiftyJSON.swift to the project tree
 
-For more details, [README.md](https://github.com/reference-point/SmartcardSDK/iOS)
+For [more details](https://github.com/reference-point/SmartcardSDK/tree/master/iOS)
 
