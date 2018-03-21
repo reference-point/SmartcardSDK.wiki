@@ -1,24 +1,24 @@
-Schedule 4 Appendix 1 Embedded Go-Smart Sub Licensing Agreement (PC/Laptop)
+ 
 
 
 
-DATED [DATE]
+DATED – FROM THE 26TH MARCH 2018
 (1)	CONSTRUCTION SKILLS CERTIFICATION SCHEME LIMITED
 
-(2)	[SOFTWARE COMPANY]
+(2)	**[SOFTWARE COMPANY]**
 
 SOFTWARE LICENCE AGREEMENT
 
 
 
  
-THIS AGREEMENT is made on [DATE]
+THIS AGREEMENT is made on **[DATE]**
 
 BETWEEN
 
 (1)	CONSTRUCTION SKILLS CERTIFICATION SCHEME LIMITED, incorporated and registered in England and Wales with company number 3024675, the registered office of which is at 52 Bedford Row, London, WC1R 4LR (“Licensor”); and
 
-(2)	  incorporated and registered in England and Wales with company number  the registered office of which is at  (“Licensee”).
+(2)	 **[ ]** incorporated and registered in England and Wales with company number  **[ ]** the registered office of which is at **[ ]**(“Licensee”).
 
 (hereinafter referred to individually as “Party” and together the “Parties”)
 
@@ -32,35 +32,40 @@ IT IS AGREED as follows:
 
 1	DEFINITIONS
 
-1.1	The definitions and rules of interpretation in this clause apply in this Agreement:
+1.1	The definitions in this clause apply in this Agreement:
 “Client”	means a customer of the Licensee to which the Software is sub-licensed as part of a product provided to that customer by the Licensee in accordance with clause 2.1.2;
-“Commencement Date”	means [DD month YYYY]                  ];
+
+“Commencement Date”	means **[DD month YYYY]**
+
 “Confidential Information”	means all information relating to or comprised in the Software or Software Documentation which is not public knowledge and has not been disclosed to third parties except under an obligation of confidentiality, including all know-how and trade secrets, together with any and all information relating to the business finances or affairs of either Party; and the terms and conditions of this Agreement;
+
 “CSCS Smartcard Scheme”	means the skills certification scheme for the construction industry in the United Kingdom run by the Licensor whereby applicants are issued with personalised smartcards detailing their training and qualifications;
+
 “Intellectual Property Rights”	means all patents, copyrights, design rights, trade marks, service marks, trade names, domain names, trade secrets, know-how, database rights and other rights in the nature of intellectual property rights (whether registered or unregistered) and all applications for the same, anywhere in the world;
+
 “Licence Administration Fee”	means £500.00;
-“Modifications”	means all changes to the Software whether by additions, deletions or variation of the source code and “Modify” and “Modified” shall be construed accordingly;
-“Modified Software”	means Software in object code that has been Modified by the Licensee;
-“Modified Software Documentation”	means all and any documentation (whether in human or machine readable form) relating to the Modified Software, including but not limited to all versions of:
+	
+“Modified Software”	means Software once integrated by the Licensee into its own software applications.
+
+“Modified Software Documentation”	means all and any documentation (whether in human or machine-readable form) relating to the Modified Software, including but not limited to all versions of:
 (a)	operating manuals, user instruction manuals and training materials; and
 (b)	documents associated with the creation, design, development or modification of the Modified Software, including technical or functional specifications, flow charts, algorithms, architectural diagrams, data models, build instructions, programming manuals, programming notes, testing or configuration documentation and technical data,
 but excluding the Software Documentation;
-“Object Code”	the actual machine language which the computer executes;
-“Software”	means all releases and versions of the computer program entitled Embedded go smart including but not limited to:
-(a)	the source code and object code; and
-(b)	other works or material recorded or embodied in the software, including the audio or visual content in any screen displays in the user interface;
-“Software Documentation”	means all and any documentation (whether in human or machine readable form) relating to the Software, including but not limited to all versions of:
+	
+“Software”	means all versions of the software developer’s kit (known as “Embedded Go Smart”) for the facilitating, reading and processing of CSCS smartcards and smartcards compatible thereto. 
+
+“Software Documentation”	means all and any documentation (whether in human or machine-readable form) relating to the Software, including but not limited to all versions of:
 (a)	operating manuals, user instruction manuals and training materials; and
 (b)	documents associated with the creation, design, development or modification of the Software, including technical or functional specifications, flow charts, algorithms, architectural diagrams, data models, build instructions, programming manuals, programming notes, testing or configuration documentation and technical data;
-“Source Code”	computer programs in a traditional form normally used by humans for reading, writing or modifying programs.
+	
 
 2	GRANT OF LICENCE
 
 2.1	Subject to and in accordance with the terms of this Agreement, the Licensor grants to the Licensee a non-exclusive, non-transferable (except as expressly permitted in this Agreement) licence in the UK to:
 
-2.1.1	use and Modify the Software and Software Documentation solely for the purposes of:
+2.1.1	use the Software and Software Documentation solely for the purposes of:
 
-(a)	testing and integrating the Software with the Licensee’s products for use in the context of the CSCS Smartcard Scheme; and
+(a)	testing and integrating the Software with the Licensee’s products for use in the context of the CSCS Smartcard Scheme (and for the avoidance of doubt this does not include the right to reverse engineer the Software) and
 
 (b)	supporting Clients who have licensed the Modified Software from the Licensee in accordance with clause 2.1.2; and
 
@@ -73,6 +78,8 @@ but excluding the Software Documentation;
 (c)	the Client is only permitted to use the Modified Software, Software Documentation and Modified Software Documentation for its own business purposes and within the context of the CSCS Smartcard Scheme, and is not permitted to use the Modified Software, Software Documentation and Modified Software Documentation to provide services to third parties; and
 
 (d)	the Modified Software is licensed to the Client by the Licensee on terms which exclude the Licensor from any liability to the Client.
+
+(e) 	the Modified Software shall only be used by the Client in compliance with applicable data protection rules
 
 2.2	As between the Licensor and the Licensee, the Licensor retains the Intellectual Property Rights in and to all originals and copies of the Software and Software Documentation.  The Licensee shall have no rights in the same, other than the rights expressly granted in clause 2.1.
 
@@ -124,6 +131,8 @@ but excluding the Software Documentation;
 
 5.2.4	copy, modify, store, distribute, link, broadcast or publish any part thereof or permit a third party to do so.
 
+
+
 6	INTELLECTUAL PROPERTY INDEMNITY
 
 6.1	Subject to clause 6.2, as between the Licensor and the Licensee, Licensor shall defend at its own expense any claim brought against the Licensee alleging that the Licensee’s use of the Software or Software Documentation infringes the Intellectual Property Rights of a third party and the Licensor shall pay all costs and damages awarded or agreed to in settlement of such claim provided that the Licensee makes no admission of liability or offer of settlement and gives the Licensor prompt written notice of any such claim, reasonable assistance in relation to such claim and sole authority to defend or settle such claim.
@@ -146,7 +155,7 @@ but excluding the Software Documentation;
 
 8.1	The Software and Software Documentation is licensed “as is”.  The Licensor gives no warranties of any kind, either express or implied.  The Licensor specifically disclaims any implied warranties of satisfactory quality, fitness for a particular purpose, reasonable care and skill or arising from course of dealing, course of performance or usage or trade.  The entire risk as to the quality and performance of the software is with the Licensee.  The Licensor does not warrant that the functions contained in the software will meet the Licensee’s or its Clients’ requirements or that the operation of the software will be uninterrupted or error free or that software defects will be corrected.
 
-8.2	In no event will the Licensor be liable for any loss of profits, anticipated earnings, business, or revenue or the use thereof, goodwill, data or any special, penal, incidental, indirect, or consequential damages of any kind, or any damages resulting from the inability to use, or the use of the Software or Software Documentation, whether or not advised of the possibility of the same.
+8.2	In no event will the Licensor be liable for any loss of profits, anticipated earnings, savings, business, or revenue or the use thereof, goodwill, data or corruption thereof or any special, penal, incidental, indirect, or consequential damages of any kind, or any damages resulting from the inability to use, or the use of the Software or Software Documentation, whether or not advised of the possibility of the same and whether the same arise in contract, tort (including negligence) or otherwise.
 
 8.3	The Licensor’s total liability to the Licensee for any and all claims relating to or arising under this Agreement shall be limited to the Licence Administration Fee paid by the Licensee.
 
@@ -154,7 +163,15 @@ but excluding the Software Documentation;
 
 8.5	The parties acknowledge and agree that the limitations contained in this clause 8 are reasonable in light of all the circumstances, including (without limitation) the fact that no charge is made to the Licensee for the licence of the Software and Software Documentation.
 
-8.6	In respect of losses, damages and liability which the Licensor may sustain or incur pursuant to clause 8.4, the Licensee's liability shall be limited to five thousand pounds sterling (£5,000) plus any costs and expenses which the Licensor may sustain or incur pursuant to clause 8.4
+8.6	In respect of losses, damages and liability which the Licensor may sustain or incur pursuant to clause 8.4, the Licensee's liability shall be limited to five thousand pounds sterling (£5,000) plus any costs and expenses which the Licensor may sustain or incur pursuant to clause 8.4. 
+
+8.7 	The exclusions in Clauses 8.1, 8.2 and 8.3 shall apply to the fullest extent permissible at law, but the Licensor does not exclude liability for:
+
+(a) death or personal injury caused by the negligence of the Licensor, its officers, employees, contractors or agents;
+(b) fraud or fraudulent misrepresentation;
+(c) breach of the obligations implied by section 12 of the Sale of Goods Act 1979 or section 2 of the Supply of Goods and Services Act 1982; or
+(d) any other liability which may not be excluded by law.
+
 
 9	CONFIDENTIAL INFORMATION
 
@@ -191,22 +208,26 @@ but excluding the Software Documentation;
 
 10.7	If any provision of this Agreement, or of any document made in connection with this Agreement, is determined by any court, tribunal or administrative body of a competent jurisdiction to be wholly or partly unenforceable for any reason, that unenforceability shall not affect the rest of this Agreement or that document, the unenforceable part being deemed severed and deleted and the remainder continuing in full force and effect.
 
-10.8	This Agreement shall be governed by and construed in accordance with English law and the parties submit to the non-exclusive jurisdiction of the English Courts.
+10.8	This Agreement shall be governed by and construed in accordance with English law and the parties submit to the exclusive jurisdiction of the English Courts.
 
 IN WITNESS of which the parties have executed this Agreement on the date written at the start of this Agreement.
 
-Signed by	)
-	)
-for and on behalf of	)
-CONSTRUCTION SKILLS CERTIFICATION	)
-SCHEME LIMITED	)
+Signed by	
+
+
+  	        
+for and on behalf of	
+CONSTRUCTION SKILLS CERTIFICATION	
+SCHEME LIMITED	
 	
 	
 	
-Signed by	)
-	)
-for and on behalf of	)
-[LICENSEE]	)
-	)
+Signed by	
+
+
+ 	
+for and on behalf of	
+[LICENSEE]	
+	
 
 
