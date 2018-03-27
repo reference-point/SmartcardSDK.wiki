@@ -27,7 +27,9 @@ The following sections detail the steps required in order to get started on each
 * Access the API via the Static methods via the RPL.SmartcardSDK.Public.SmartcardClient class
 
 ## Android ##
-**{DETAILS NEEDED}**
+* Download and unzip the release file SmartcardSDK-android.zip
+* copy the .aar files to your projects libs folder
+* ensure your build.gradle file has the appropriate dependency reference to the libs folder
 
 ## iOS ##
 ### Manually
