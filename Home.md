@@ -23,7 +23,7 @@ The following sections detail the steps required in order to get started on each
 
 ## .Net ##
 * Create a .Net Standard compliant project
-* Add the downloaded SDK Nuget package as a project reference
+* Add the SDK Nuget package as a project reference (either as a local download or referenced from https://www.nuget.org/packages/RPL.SmartcardSDK/)
 * Access the API via the Static methods via the RPL.SmartcardSDK.Public.SmartcardClient class
 
 ## Android ##
