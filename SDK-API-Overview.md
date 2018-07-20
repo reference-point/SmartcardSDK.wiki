@@ -47,6 +47,7 @@ This is an error wrapping class shared across all API methods:
     SDK_NOT_INITIALISED //client needs to call Init before calling this api method
     MISSING_OR_BAD_PARAMETERS //client request has invalid or missing parameters
     OFFLINE //SDK determines that it doesn't have the required connectivity to the server
+    PROXY_AUTH_REQUIRED //SDK connectivity to the server is being blocked by a proxy. User must supply credentials.
     UNAUTHORISED //SDK has been denied access by the server. Please check that you are using the correct API key
     SERVER_ERROR //server calls are failing - try again later
     SERVER_TIMEOUT //server calls are timing out
@@ -98,6 +99,13 @@ Each platform may support different options here, but the following options are 
 * **force-reset**
 Deletes ALL scheme configuration data, images and integrations, then re-registers the device. In most cases, this action will likely require a restart of the calling app.
 This feature should only be required where the app has become unstable due to bad configuration data.
+
+* **proxy-url**
+* **proxy-port**
+* **proxy-user**
+* **proxy-password**
+
+(.Net version only) Network proxy details required for the SDK to access its back-end servers
 
 ##### taskEvents #####
 This is an optional callback parameter which will pass progress information back to the caller for debugging purposes. Implementation is platform specific.
