@@ -18,22 +18,22 @@ The iOS library is compatible with iOS 9 and higher. N.B Only virtual card readi
 * Acquire an API key
 Usage of the SDK requires the use of an API key supplied by Reference Point (RPL)
 
-* Download the required binary file from the appropriate [releases](https://github.com/reference-point/SmartcardSDK) directory.
+* Download the required binary file. 
 The following sections detail the steps required in order to get started on each platform
 
 ## .Net ##
 * Create a .Net Standard compliant project
-* Add the SDK Nuget package as a project reference (either as a local download or referenced from https://www.nuget.org/packages/RPL.SmartcardSDK/)
+* Add the SDK Nuget package as a project reference (from https://www.nuget.org/packages/RPL.SmartcardSDK/)
 * Access the API via the Static methods via the RPL.SmartcardSDK.Public.SmartcardClient class
 
 ## Android ##
-* Download and unzip the release file SmartcardSDK-android.zip
+* Download and unzip the release file SmartcardSDK-android.zip from the appropriate [releases](https://github.com/reference-point/SmartcardSDK) directory.
 * copy the .aar files to your projects libs folder
 * ensure your build.gradle file has the appropriate dependency reference to the libs folder
 
 ## iOS ##
 ### Manually
-* Download and unzip the release file SmartcardSDK.ios.zip
+* Download and unzip the release file SmartcardSDK.ios.zip from the appropriate [releases](https://github.com/reference-point/SmartcardSDK) directory.
 * Select your project target, add SmartcardSDK.framework as an embedded binary
 * Add dependency library [SwiftyJSON](https://github.com/SwiftyJSON/SwiftyJSON) by adding SwiftyJSON.swift to the project tree
 
