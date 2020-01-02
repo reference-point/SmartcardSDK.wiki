@@ -25,6 +25,7 @@ The following sections detail the steps required in order to get started on each
 * Create a .Net Standard compliant project
 * Add the SDK Nuget package as a project reference (from https://www.nuget.org/packages/RPL.SmartcardSDK/)
 * Access the API via the Static methods via the RPL.SmartcardSDK.Public.SmartcardClient class
+* A sample application is available at https://github.com/reference-point/SmartcardSDK/tree/master/dotNet/Samples/SDKTestApp
 
 ## Android ##
 * Download and unzip the release file SmartcardSDK-android.zip from the appropriate [releases](https://github.com/reference-point/SmartcardSDK) directory.
