@@ -128,7 +128,6 @@ The following error types are specific to this method. In each case an Exception
 Platform specific notes:
 * .Net
 * android
-* iOS
 
 
 ### ReadCard ###
@@ -138,8 +137,6 @@ Platform specific notes:
 * This method allows the user to read data from a JCOP compliant physical smartcard via NFC
 
 * Connectivity with the card is established by the calling application, and the relevant connection object is passed into this method as a parameter
-
-* This method is unavailable on iOS
 
 * Executes asynchronously with a callback for progress and completion (platform specific)
 
@@ -294,8 +291,6 @@ The following error types are specific to this method. In each case an Exception
 Platform specific notes:
 * .Net
 * android
-* iOS
-
 
 ### RenderCard  ###
 
@@ -337,8 +332,6 @@ Platform specific notes:
 Card render data is returned as a byte[] in .png format
 
 * android
-
-* iOS
 
 ### GetSchemeList ###
     SDKSchemeList GetSchemeList ()
@@ -388,7 +381,6 @@ Card render data is returned as a byte[] in .png format
 Platform specific notes:
 * .Net
 * android
-* iOS
 
 ### GetStatus ###
     GetStatus(ISmartcardClientEventHandler taskEvents)
@@ -419,7 +411,6 @@ This is an optional callback parameter which will pass progress information back
 Platform specific notes:
 * .Net
 * android
-* iOS
 
 ### UpdateSchemeConfig ###
     UpdateSchemeConfig(ISmartcardClientEventHandler taskEvents)
@@ -436,4 +427,3 @@ This is an optional callback parameter which will pass progress information back
 Platform specific notes:
 * .Net
 * android
-* iOS
